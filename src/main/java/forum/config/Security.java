@@ -20,7 +20,7 @@ import org.springframework.security.web.authentication.password.HaveIBeenPwnedRe
 import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
-public class MySecurity {
+public class Security {
 
     @Bean
     SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
@@ -35,20 +35,6 @@ public class MySecurity {
         http.httpBasic(withDefaults());
         return http.build();
     }
-
-    // @Bean
-    // public UserDetailsService userDetailsService() {
-    //     UserDetails user = 
-    //         User.withUsername("user")
-    //             .password("{noop}password")
-    //             .authorities("ROLE_USER").build();
-                
-    //     UserDetails admin = 
-    //         User.withUsername("admin")
-    //             .password("{noop}password")
-    //             .authorities("ROLE_ADMIN").build();
-    //     return new InMemoryUserDetailsManager(user, admin);
-    // }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
