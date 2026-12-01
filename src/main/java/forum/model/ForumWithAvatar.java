@@ -11,5 +11,5 @@ public class ForumWithAvatar {
     }
 
     public Forum getForum() { return forum; }
-    public String getLastPosterAvatarUrl() { return avatarUrl; }
+    public String getAvatarUrl() { return avatarUrl; }
 }

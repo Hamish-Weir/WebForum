@@ -4,7 +4,8 @@ package forum.entities;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Table;
-
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -14,6 +15,8 @@ import jakarta.persistence.GenerationType;
 
 @Entity
 @Table(name = "likes")
+@Getter
+@NoArgsConstructor 
 public class Like {
 
     @Id
@@ -26,33 +29,16 @@ public class Like {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, updatable = false)
-    private User user;
+    private Account user;
 
-    // @Column(name = "created_at", nullable = false, updatable = false)
-    // private LocalDateTime createdAt;    
-    // @PrePersist 
-    // protected void onCreate() { 
-    //     createdAt = LocalDateTime.now(); 
-    // }
-
-    public Like() {
-    }
-
-    public Like(Comment comment, User user) {
+    public Like(Comment comment, Account user) {
         this.comment = comment;
         this.user = user;
     }
-
-    public Long getId() {
-        return id;
-    }
-
+    
     public String toString() {
         return "Like{ID: " + id + ", Comment: " + comment.getId() + " User: " + user.getId() + "}";
     }
 
-    public User getUser() {
-        return user;
-    }
 
 }

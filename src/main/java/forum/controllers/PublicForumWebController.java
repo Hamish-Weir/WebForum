@@ -15,7 +15,7 @@ import forum.dao.services.LikeService;
 import forum.dao.services.ThreadService;
 import forum.entities.Forum;
 import forum.entities.Thread;
-import forum.entities.User;
+import forum.entities.Account;
 import forum.entities.Comment;
 import forum.entities.Like;
 import forum.model.CommentWithAvatarAndLikes;
@@ -134,15 +134,14 @@ public class PublicForumWebController {
                         ? imageService.getImage(comment.getUser().getPfpPath())
                         : null;
 
-                    List<User> likers = likeService.getLikersByCommentId(comment.getId());
+                    List<Account> likers = likeService.getLikersByCommentId(comment.getId());
                     Long likes = Long.valueOf(likers.size());
 
                     return new CommentWithAvatarAndLikes(comment, avatarUrl, likes, likers);})
                 .toList();
 
     
-            model.addAttribute("threadName",         thread.getTitle());
-            model.addAttribute("threadDescription",  thread.getBody());
+            model.addAttribute("thread", thread);
     
             model.addAttribute("comments", threadWithAvatar);
             model.addAttribute("page", page);
@@ -157,15 +156,4 @@ public class PublicForumWebController {
             return "error";
         }
     }
-
-
-    @GetMapping("/thread/{tId}")
-    public String viewThread(@PathVariable Long tId, Model model) {
-        System.out.println("HERE");
-        model.addAttribute("thread", tId);
-
-        return "forums/thread";
-    }
-
-
 }

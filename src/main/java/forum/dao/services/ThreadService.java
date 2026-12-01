@@ -13,10 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import forum.dao.repositories.ForumRepository;
 import forum.dao.repositories.ThreadRepository;
-import forum.dao.repositories.UserRepository;
+import forum.dao.repositories.AccountRepository;
 import forum.entities.Forum;
 import forum.entities.Thread;
-import forum.entities.User;
+import forum.entities.Account;
 import forum.exceptions.DuplicateResourceException;
 import forum.exceptions.ValidationException;
 import jakarta.persistence.EntityNotFoundException;
@@ -27,12 +27,12 @@ public class ThreadService {
 
     private final ForumRepository forumRepository;
     private final ThreadRepository  threadRepository;
-    private final UserRepository    userRepository;
+    private final AccountRepository    userRepository;
 
     public ThreadService(
         ForumRepository forumRepository, 
         ThreadRepository  threadRepository, 
-        UserRepository    userRepository
+        AccountRepository    userRepository
     ) {
         this.forumRepository = forumRepository;
         this.threadRepository = threadRepository;
@@ -82,12 +82,14 @@ public class ThreadService {
         }
 
         Forum forum =   forumRepository.findById(forumId).orElseThrow(() -> new EntityNotFoundException("Forum not found: " + forumId));
-        User user   =   userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
+        Account user   =   userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found: " + userId));
         
         Thread thread = new Thread(forum, user, title, body);
 
         try {
-            return threadRepository.save(thread);
+            thread = threadRepository.save(thread);
+            forum.addPost(thread);
+            return thread;
         } catch (DataIntegrityViolationException e) {
             // Race condition guard: two requests passed the pre-check simultaneously
             throw new DuplicateResourceException("User could not be created due to a conflict");

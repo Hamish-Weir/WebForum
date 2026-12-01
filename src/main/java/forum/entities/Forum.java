@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Null;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import jakarta.persistence.Column;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -23,6 +26,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "forums")
+@Getter
+@NoArgsConstructor 
 public class Forum {
 
     @Id
@@ -39,11 +44,11 @@ public class Forum {
 
 
     @Column(nullable = false)
-    private Long postCount;
+    private Long postCount = 0l;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "last_poster_id")
-    private User lastPoster;
+    private Account lastPoster;
 
     @Column(nullable = false)
     private LocalDateTime lastPostDate;
@@ -58,41 +63,25 @@ public class Forum {
         postCount = 0l;
     }
 
-    public Forum() {
-    }
-
     public Forum(String title, String body) {
         this.title = title;
         this.body = body;
     }
 
-    public String getTitle() {
-        return title;
+
+        /**  
+        Safely updates last poster and postCount 
+        */
+    public void addPost(Thread thread) {
+
+        if (thread.getCreatedAt().isAfter(lastPostDate)) { // Async, making sure this post is actualy the most recent one
+            lastPostDate = thread.getCreatedAt();
+            lastPoster = thread.getUser();
+        }
+        
+        postCount++;
     }
 
-    public String getBody() {
-        return body;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public Long getPostCount() {
-        return postCount;
-    }
-
-    public LocalDateTime getLastPostDate() {
-        return lastPostDate;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public User getLastPoster() {
-        return lastPoster;
-    }
 
     public String toString() {
         return "Forum{ID: " + id + ", Title: " + title + ", Body: " + body + ", Date:" + createdAt + "}";

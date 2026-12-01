@@ -1,6 +1,6 @@
 package forum.config.data;
 
-import forum.dao.services.UserService;
+import forum.dao.services.AccountService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,6 +20,8 @@ import forum.dao.services.ThreadService;
 @Configuration
 @Profile("default")
 public class InitialDataLoader {
+
+    private final AccountService accountService;
 
     private final static Logger log = LoggerFactory.getLogger(InitialDataLoader.class);
 
@@ -42,9 +44,11 @@ public class InitialDataLoader {
 		{"Tom", 	"tom.email@email.com",		"Password3"},		// UID = 3
         {"Hannah", 	"hannah.email@email.com", 	"Password4"},		// UID = 4
 		{"Ian", 	"ian.email@email.com", 		"Password5"},		// UID = 5
-		{"Cait", 	"cait.email@email.com", 	"Password6"},		// UID = 4
-		{"Lilly", 	"lilly.email@email.com", 	"Password7"},		// UID = 4
-		{"fred", 	"fred.email@email.com", 	"Password8"},		// UID = 4
+		{"Cait", 	"cait.email@email.com", 	"Password6"},		// UID = 6
+		{"Lilly", 	"lilly.email@email.com", 	"Password7"},		// UID = 7
+		{"fred", 	"fred.email@email.com", 	"Password8"},		// UID = 8
+		{"user", 	"u@email.com", 	"password"},
+		{"admin", 	"a@email.com", 	"password"},
     };
 		
 	private final static String[][] THREAD_TEMPLATES = {
@@ -391,6 +395,10 @@ public class InitialDataLoader {
 		// CID 42 liked by 3 users 
 		};
 
+    InitialDataLoader(AccountService accountService) {
+        this.accountService = accountService;
+    }
+
 	// Summary
 	// Table 	| Count | Notes
 	// Forums	| 5	 	|
@@ -400,7 +408,7 @@ public class InitialDataLoader {
 	// Likes	| 96	| 0-4 likes per comment
 
 	@Bean
-	CommandLineRunner initDatabase(CommentService commentService, ForumService forumService, LikeService likeService, ThreadService threadService, UserService userService) { //PasswordEncoder passwordEncoder
+	CommandLineRunner initDatabase(CommentService commentService, ForumService forumService, LikeService likeService, ThreadService threadService, AccountService userService) { //PasswordEncoder passwordEncoder
 		if (forumService.count() > 0) {
 			return args -> {
 				log.info("Database already populated. Skipping data initialization.");
@@ -428,6 +436,8 @@ public class InitialDataLoader {
 			for (String[] template : LIKE_TEMPLATES) {
 				log.info("Preloading: " + likeService.newLike(Long.parseLong(template[0]), Long.parseLong(template[1])));
 			}
+
+			accountService.makeAdmin(10l);
 		};
 	}
 }

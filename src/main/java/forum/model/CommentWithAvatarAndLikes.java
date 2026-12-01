@@ -2,15 +2,15 @@ package forum.model;
 import java.util.List;
 
 import forum.entities.Comment;
-import forum.entities.User;
+import forum.entities.Account;
 
 public class CommentWithAvatarAndLikes {
     private Comment comment;
     private String avatarUrl;
     private Long likes;
-    private List<User> likers;
+    private List<Account> likers;
 
-    public CommentWithAvatarAndLikes(Comment comment, String avatarUrl, Long likes, List<User> likers ) {
+    public CommentWithAvatarAndLikes(Comment comment, String avatarUrl, Long likes, List<Account> likers ) {
         this.comment = comment;
         this.avatarUrl = avatarUrl;
         this.likes = likes;
@@ -20,5 +20,5 @@ public class CommentWithAvatarAndLikes {
     public Comment getComment() { return comment; }
     public String getAvatarUrl() { return avatarUrl; }
     public Long getLikes() { return likes; }
-    public List<User> getLikers() { return likers; }
+    public List<Account> getLikers() { return likers; }
 }

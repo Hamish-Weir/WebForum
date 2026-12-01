@@ -36,13 +36,15 @@
     <div class="breadcrumb">
         <a href="/forums">Forums</a>
         <span class="breadcrumb-sep">›</span>
-        <span class="breadcrumb-current" th:text="${forumName}">Forum Name</span>
+       <a th:href="@{/forums/forum/{forumId}(forumId=${thread.forum.id})}" th:text="${thread.forum.title}">Forum Name</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current" th:text="${thread.title}">Thread Name</span>
     </div>
 
     <!-- Thread description -->
     <div class="forum-description">
-        <h1 th:text="${threadName}">Forum Name</h1>
-        <p th:text="${threadDescription}">Forum Description</p>
+        <h1 th:text="${thread.title}">Forum Name</h1>
+        <p th:text="${thread.body}">Forum Description</p>
     </div>
 
     <!-- Comment list -->
@@ -61,7 +63,7 @@
         <div th:each="c : ${comments}"
            class="thread-row">
             <div class="row-title">
-                <div class="row-title-text" th:text="${c.comment.title}">Thread Title</div>
+                <div class="row-text" th:text="${c.comment.body}">Thread Title</div>
                 <div class="row-starter">
                     <img class="starter-avatar" th:src="${c.avatarUrl}" alt="Avatar"/>
                     <span class="starter-name" th:text="${c.comment.user.username}">Author</span>
@@ -72,7 +74,7 @@
 
         <!-- Empty state -->
         <div th:if="${#lists.isEmpty(page.content)}" class="thread-empty">
-            No threads in this forum yet.
+            No comments in this thread yet.
         </div>
 
     </div>

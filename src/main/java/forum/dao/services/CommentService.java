@@ -13,10 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import forum.dao.repositories.CommentRepository;
 import forum.dao.repositories.ThreadRepository;
-import forum.dao.repositories.UserRepository;
+import forum.dao.repositories.AccountRepository;
 import forum.entities.Comment;
 import forum.entities.Thread;
-import forum.entities.User;
+import forum.entities.Account;
 import forum.exceptions.DuplicateResourceException;
 import forum.exceptions.ValidationException;
 import jakarta.persistence.EntityNotFoundException;
@@ -27,12 +27,12 @@ public class CommentService {
 
     private final CommentRepository commentRepository;
     private final ThreadRepository  threadRepository;
-    private final UserRepository    userRepository;
+    private final AccountRepository    userRepository;
 
     public CommentService(
         CommentRepository commentRepository, 
         ThreadRepository  threadRepository, 
-        UserRepository    userRepository
+        AccountRepository    userRepository
     ) {
         this.commentRepository = commentRepository;
         this.threadRepository = threadRepository;
@@ -65,12 +65,15 @@ public class CommentService {
         }
 
         Thread thread =   threadRepository.findById(threadId).orElseThrow(() -> new EntityNotFoundException("Forum not found"));
-        User user   =   userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found"));
-        
+        Account user   =   userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found"));
+
         Comment comment = new Comment(thread, user, body);
 
+
         try {
-            return commentRepository.save(comment);
+            comment = commentRepository.save(comment);
+            thread.addPost(comment); 
+            return comment;
         } catch (DataIntegrityViolationException e) {
             // Race condition guard: two requests passed the pre-check simultaneously
             throw new DuplicateResourceException("User could not be created due to a conflict");

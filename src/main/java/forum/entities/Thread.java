@@ -4,6 +4,8 @@ package forum.entities;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 import jakarta.persistence.Column;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -14,8 +16,12 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.PrePersist;
 import java.time.LocalDateTime;
 
+import org.springframework.context.annotation.Description;
+
 @Entity
 @Table(name = "threads")
+@Getter
+@NoArgsConstructor 
 public class Thread {
 
     @Id
@@ -28,7 +34,7 @@ public class Thread {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, updatable = false)
-    private User user;
+    private Account user;
 
     @Column(length = 255, nullable = false)
     private String title;
@@ -39,11 +45,11 @@ public class Thread {
 
 
     @Column(nullable = false)
-    private Long postCount;
+    private Long postCount = 0L;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "last_poster_id")
-    private User lastPoster;
+    private Account lastPoster;
 
     @Column(nullable = false)
     private LocalDateTime lastPostDate;
@@ -64,54 +70,25 @@ public class Thread {
         lastPoster = user;
     }
 
-
-    public Thread() {
-    }
-
-    public Thread(Forum forum, User user, String title, String body) {
+    public Thread(Forum forum, Account user, String title, String body) {
         this.forum = forum;
         this.user = user;
         this.title = title;
         this.body = body;
     }
 
-    public Long getId() {
-        return id;
+    /**  
+        Safely updates last poster and postCount 
+    */
+    public void addPost(Comment comment) {
+
+        if (comment.getCreatedAt().isAfter(lastPostDate)) { // Async, making sure this post is actualy the most recent one
+            lastPostDate = comment.getCreatedAt();
+            lastPoster = comment.getUser();
+        }
+        
+        postCount++;
     }
-
-    public Forum getForum() {
-        return forum;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public String getBody() {
-        return body;
-    }
-
-    public Long getPostCount() {
-        return postCount;
-    }
-
-    public LocalDateTime getLastPostDate() {
-        return lastPostDate;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public User getLastPoster() {
-        return lastPoster;
-    }
-
-
 
     public String toString() {
         return "Thread{ID: " + id + ", Forum: " + forum.getId() + " User: " + user.getId() + ", Body: " + body + ", Date:" + createdAt + "}";
