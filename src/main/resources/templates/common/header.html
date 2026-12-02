@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+
+<head>
+
+</head>
+
+<body>
+
+    <div th:fragment="header">
+        <!-- Banner -->
+        <div class="banner">
+            <img th:src="@{/images/logo.png}" alt="Site Logo" style="height: 100; display: block;">
+        </div>
+
+        <!-- Main nav -->
+        <nav class="main-nav">
+            <div class="nav-inner">
+                <a href="/forums" class="nav-link">Forums</a>
+                <a href="#" class="nav-link">Users</a>
+                <a href="#" class="nav-link">Search</a>
+            </div>
+
+            <div class="top-bar-inner">
+                <span class="top-bar-right">
+                    <a href="/login">Login</a>
+                    <span class="top-bar-sep">|</span>
+                    <a href="#">Register</a>
+                </span>
+            </div>
+        </nav>
+    </div>
+</body>

@@ -8,29 +8,10 @@
 </head>
 <body>
 
-    <!-- Banner -->
-    <div class="banner">
-        <img th:src="@{/images/logo.png}" alt="Site Logo" style="height: 100; display: block;">
-    </div>
+    <!-- header -->
+    <div th:insert="~{common/header :: header}"></div>
+    <!-- //header -->
 
-    <!-- Main nav -->
-    <nav class="main-nav">
-        <div class="nav-inner">
-            <a href="/forums" class="nav-link">Forums</a>
-            <a href="#" class="nav-link">Users</a>
-            <a href="#" class="nav-link">Search</a>
-        </div>
-
-        <div class="top-bar-inner">
-            <span class="top-bar-right">
-                <a href="/login">Login</a>
-                <span class="top-bar-sep">|</span>
-                <a href="#">Register</a>
-                <span class="top-bar-sep">|</span>
-                <a href="#">Search</a>
-            </span>
-        </div>
-    </nav>
 
     <!-- Breadcrumb -->
     <div class="breadcrumb">
