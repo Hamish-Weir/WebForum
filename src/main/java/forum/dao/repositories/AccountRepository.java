@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.springframework.data.repository.CrudRepository;
 
-import forum.entities.Account;
+import forum.dao.entities.Account;
 
 public interface AccountRepository extends CrudRepository<Account, Long> {
 

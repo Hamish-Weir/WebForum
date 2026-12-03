@@ -50,7 +50,7 @@ public class Security {
             
             // Session Management
             .sessionManagement(session -> session
-                .maximumSessions(1) // Limit: 1 session per user
+                .maximumSessions(1) // 1 session per user
                 .maxSessionsPreventsLogin(true) // Prevent new logins if limit reached
             )
             

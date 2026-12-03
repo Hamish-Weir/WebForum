@@ -8,28 +8,34 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import forum.dao.entities.Account;
+import forum.dao.entities.Comment;
+import forum.dao.entities.Forum;
+import forum.dao.entities.Like;
+import forum.dao.entities.Thread;
 import forum.dao.services.CommentService;
 import forum.dao.services.ForumService;
 import forum.dao.services.ImageService;
 import forum.dao.services.LikeService;
 import forum.dao.services.ThreadService;
-import forum.entities.Forum;
-import forum.entities.Thread;
-import forum.entities.Account;
-import forum.entities.Comment;
-import forum.entities.Like;
 import forum.model.CommentWithAvatarAndLikes;
 import forum.model.ForumWithAvatar;
 import forum.model.ThreadWithAvatar;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @Controller
 @RequestMapping(value = "/forums", produces = MediaType.TEXT_HTML_VALUE)
+@RequiredArgsConstructor 
 public class PublicForumWebController {
     
     private final CommentService commentService;
@@ -37,14 +43,6 @@ public class PublicForumWebController {
     private final LikeService likeService;
     private final ThreadService threadService;
     private final ImageService imageService;
-    
-    public PublicForumWebController(CommentService commentService, ForumService forumService, LikeService likeService,ThreadService threadService, ImageService imageService) {
-        this.commentService = commentService;
-        this.forumService = forumService;
-        this.likeService = likeService;
-        this.threadService = threadService;
-        this.imageService = imageService;
-    }
 
     // Forums
     @GetMapping()
@@ -156,6 +154,4 @@ public class PublicForumWebController {
             return "error";
         }
     }
-
-    
 }
