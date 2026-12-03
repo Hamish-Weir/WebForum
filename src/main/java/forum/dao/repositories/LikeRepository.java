@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.data.repository.CrudRepository;
 
-import forum.entities.Like;
+import forum.dao.entities.Like;
 
 public interface LikeRepository extends CrudRepository<Like, Long> {
 

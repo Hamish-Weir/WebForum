@@ -13,8 +13,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import forum.dao.entities.Account;
 import forum.dao.repositories.AccountRepository;
-import forum.entities.Account;
 import forum.exceptions.DuplicateResourceException;
 import forum.exceptions.ValidationException;
 import lombok.RequiredArgsConstructor;
@@ -28,12 +28,17 @@ public class AccountService implements UserDetailsService{
     private final PasswordEncoder passwordEncoder;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public Account loadUserByUsername(String username) throws UsernameNotFoundException {
 
         Account acc = accountRepository.findByUsernameIgnoreCase(username).orElseThrow(() -> new
                 UsernameNotFoundException("User details not found for the user: " + username));
-        List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(acc.getRole()));
-        return new User(acc.getUsername(), acc.getPwd(), authorities);
+        return acc;
+    }
+
+    public Account findById(Long userID) {
+        Account acc = accountRepository.findById(userID).orElseThrow(() -> new 
+            UsernameNotFoundException("User details not found for the user: " + userID));
+        return acc;
     }
 
     public Account makeAdmin(Long userID) {
@@ -70,7 +75,7 @@ public class AccountService implements UserDetailsService{
         Account user = new Account();
         user.setUsername(username);
         user.setEmail(email);
-        user.setPwd(hashedPassword);
+        user.setPassword(hashedPassword);
         user.setRole("ROLE_USER");
 
         try {

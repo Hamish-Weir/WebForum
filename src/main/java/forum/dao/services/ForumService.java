@@ -11,8 +11,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import forum.dao.entities.Forum;
 import forum.dao.repositories.ForumRepository;
-import forum.entities.Forum;
 import forum.exceptions.DuplicateResourceException;
 import forum.exceptions.ValidationException;
 import jakarta.persistence.EntityNotFoundException;

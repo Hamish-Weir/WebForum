@@ -1,5 +1,5 @@
 package forum.model;
-import forum.entities.Thread;
+import forum.dao.entities.Thread;
 
 public class ThreadWithAvatar {
     private Thread thread;

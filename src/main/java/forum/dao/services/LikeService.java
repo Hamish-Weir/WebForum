@@ -11,10 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import forum.dao.repositories.CommentRepository;
 import forum.dao.repositories.LikeRepository;
+import forum.dao.entities.Account;
+import forum.dao.entities.Comment;
+import forum.dao.entities.Like;
 import forum.dao.repositories.AccountRepository;
-import forum.entities.Comment;
-import forum.entities.Like;
-import forum.entities.Account;
 import forum.exceptions.DuplicateResourceException;
 import forum.exceptions.ValidationException;
 import jakarta.persistence.EntityNotFoundException;

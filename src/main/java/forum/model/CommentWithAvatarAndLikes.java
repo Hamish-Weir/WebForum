@@ -1,8 +1,8 @@
 package forum.model;
 import java.util.List;
 
-import forum.entities.Comment;
-import forum.entities.Account;
+import forum.dao.entities.Account;
+import forum.dao.entities.Comment;
 
 public class CommentWithAvatarAndLikes {
     private Comment comment;

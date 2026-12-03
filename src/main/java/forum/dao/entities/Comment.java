@@ -1,4 +1,4 @@
-package forum.entities;
+package forum.dao.entities;
 
 
 import jakarta.persistence.*;

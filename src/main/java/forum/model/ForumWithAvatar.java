@@ -1,5 +1,5 @@
 package forum.model;
-import forum.entities.Forum;
+import forum.dao.entities.Forum;
 
 public class ForumWithAvatar {
     private Forum forum;

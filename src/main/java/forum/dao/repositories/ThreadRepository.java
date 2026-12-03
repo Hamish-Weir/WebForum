@@ -5,7 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import forum.entities.Thread;
+import forum.dao.entities.Thread;
 
 public interface ThreadRepository extends JpaRepository<Thread, Long> {
     
