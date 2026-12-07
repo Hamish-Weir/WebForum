@@ -23,10 +23,25 @@
             </div>
 
             <div class="top-bar-inner">
-                <span class="top-bar-right">
+
+                <!-- Guest -->
+                <span class="top-bar-right" sec:authorize="!isAuthenticated()">
                     <a href="/login">Login</a>
                     <span class="top-bar-sep">|</span>
                     <a href="#">Register</a>
+                </span>
+
+                <!-- Logged In -->
+                <span class="top-bar-right" sec:authorize="isAuthenticated()"> 
+                    <a href="/profile" class="user-chip"> 
+                        <img class="starter-avatar" th:src="${currentAvatar}" alt="Avatar"/> 
+                        <!-- <div style="display:none" th:text="${debugAvatar}">should not appear</div> -->
+                        <span class="user-name" sec:authentication="name">Username</span> 
+                    </a> 
+                    <span class="top-bar-sep">|</span>
+                    <form th:action="@{/logout}" method="POST"> 
+                        <button type="submit">Logout</button> 
+                    </form> 
                 </span>
             </div>
         </nav>
