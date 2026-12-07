@@ -21,8 +21,21 @@
 
     <!-- Forum description -->
     <div class="forum-description">
-        <h1 th:text="${forumName}">Forum Name</h1>
-        <p th:text="${forumDescription}">Forum Description</p>
+        <h1 th:text="${forum.title}">Forum Name</h1>
+        <p th:text="${forum.body}">Forum Description</p>
+    </div>
+
+
+    <!-- Post Thread -->
+    <div>
+    <form th:action="@{/forums/forum/{id}(id=${forum.id})}" method="post">
+        <div>
+        Thread:
+        <input type="text" name="title" id="title" placeholder="Title"/>
+        <input type="text" name="body" id="body" placeholder="Body"/>
+        </div>
+        <input type="submit" value="Submit"/>
+    </form>
     </div>
 
     <!-- Thread list -->
@@ -46,6 +59,7 @@
                 <div class="row-starter">
                     <img class="starter-avatar" th:src="${t.creatorAvatarUrl}" alt="Avatar"/>
                     <span class="starter-name" th:text="${t.thread.user.username}">Author</span>
+                    <div class="last-date" th:text="${#temporals.format(t.thread.createdAt, 'HH:mm dd MMM yyyy')}">Date</div>
                 </div>
             </div>
             <div class="row-replies" th:text="${t.thread.postCount}">0</div>
