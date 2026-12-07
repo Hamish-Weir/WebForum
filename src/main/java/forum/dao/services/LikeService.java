@@ -65,6 +65,10 @@ public class LikeService {
         Comment comment =   commentRepository.findById(commentId).orElseThrow(() -> new EntityNotFoundException("Comment not found"));
         Account user       =   userRepository.findById(userId).orElseThrow(() -> new EntityNotFoundException("User not found"));
         
+        if (likeRepository.existsByUserIdAndCommentId(userId, commentId)) {
+            throw new DuplicateResourceException("Like already exists");
+        }
+
         Like like = new Like(comment, user);
 
         try {
@@ -73,7 +77,7 @@ public class LikeService {
             return like;
         } catch (DataIntegrityViolationException e) {
             // Race condition guard: two requests passed the pre-check simultaneously
-            throw new DuplicateResourceException("User could not be created due to a conflict");
+            throw new DuplicateResourceException("Like could not be created due to a conflict");
         }
     }
 }

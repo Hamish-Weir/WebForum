@@ -47,25 +47,24 @@ public class ImageService {
     }
 
     public String getImage(String path) {
+        final String fallback = "/uploads/defaultPfp.png";
 
-        return "/uploads/defaultPfp.png";
+        if (storagePath == null || path == null || path.isBlank()) {
+            return fallback;
+        }
 
-        // if (storagePath == null) {
-        //     return "/uploads/defaultPfp.png";
-        // }
+        Path file = storagePath.resolve(path).normalize();
 
-        // Path file = storagePath.resolve(path).normalize();
+        if (!file.startsWith(storagePath)) {
+            // return fallback;
+            throw new IllegalArgumentException("Invalid image path");
+        }
 
-        // if (!file.startsWith(storagePath)) {
-        //     throw new IllegalArgumentException("Invalid image path");
-        // }
+        if (!Files.exists(file) || !Files.isReadable(file)) {
+            return fallback;
+        }
 
-        // if (!Files.exists(file) || !Files.isReadable(file)) {
-        //     return "/uploads/defaultPfp.png"; // or null — handle in template
-        // }
-
-        // // Return the public URL served by WebConfig's /uploads/** handler
-        // return "/uploads/" + path;
+        return "/uploads/" + path;
     }
 
     public byte[] download(String path) {

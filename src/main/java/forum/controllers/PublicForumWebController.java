@@ -30,7 +30,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 @Controller
@@ -81,6 +80,18 @@ public class PublicForumWebController {
         
     }
 
+    @PostMapping() // ADMIN ONLY!!!
+    public String postForum(
+        @RequestParam("title") String title,
+        @RequestParam("body") String body
+    ) {
+        
+        forumService.newForum(title, body);
+
+        return "redirect:/forums";
+    }
+
+
     @GetMapping("/forum/{forumId}")
     public String viewForum(@PathVariable Long forumId, Model model, @RequestParam(defaultValue = "1") int pageNum, @RequestParam(defaultValue = "10") int pageSize) {
 
@@ -102,8 +113,7 @@ public class PublicForumWebController {
                 .toList();
 
     
-            model.addAttribute("forumName",         forum.getTitle());
-            model.addAttribute("forumDescription",  forum.getBody());
+            model.addAttribute("forum", forum);
     
             model.addAttribute("threads", threadWithAvatar);
             model.addAttribute("page", page);
@@ -119,39 +129,70 @@ public class PublicForumWebController {
         }
     }
 
+    @PostMapping("/forum/{forumId}")
+    public String postThread(
+        @PathVariable Long forumId, 
+        @AuthenticationPrincipal Account userDetails, 
+        @RequestParam("title") String title,
+        @RequestParam("body") String body
+    ) {
+        
+        Thread t = threadService.newThread(forumId, userDetails.getId(), title, body);
+
+        return "redirect:/forums/thread/" + t.getId();
+    }
+
     @GetMapping("/thread/{threadId}")
     public String viewThread(@PathVariable Long threadId, Model model, @RequestParam(defaultValue = "1") int pageNum, @RequestParam(defaultValue = "10") int pageSize) {
 
-        try {
-            Thread thread = threadService.getThread(threadId);
-            Page<Comment> page = commentService.getCommentsByThreadIdPage(threadId, pageNum, pageSize);
-            
-            List<CommentWithAvatarAndLikes> threadWithAvatar = page.getContent().stream()
-                .map(comment -> {
-                    String avatarUrl = comment.getUser() != null
-                        ? imageService.getImage(comment.getUser().getPfpPath())
-                        : null;
+        Thread thread = threadService.getThread(threadId);
+        Page<Comment> page = commentService.getCommentsByThreadIdPage(threadId, pageNum, pageSize);
+        
+        List<CommentWithAvatarAndLikes> threadWithAvatar = page.getContent().stream()
+            .map(comment -> {
+                String avatarUrl = comment.getUser() != null
+                    ? imageService.getImage(comment.getUser().getPfpPath())
+                    : null;
 
-                    List<Account> likers = likeService.getLikersByCommentId(comment.getId());
-                    Long likes = Long.valueOf(likers.size());
+                List<Account> likers = likeService.getLikersByCommentId(comment.getId());
+                Long likes = Long.valueOf(likers.size());
 
-                    return new CommentWithAvatarAndLikes(comment, avatarUrl, likes, likers);})
-                .toList();
+                return new CommentWithAvatarAndLikes(comment, avatarUrl, likes, likers);})
+            .toList();
 
-    
-            model.addAttribute("thread", thread);
-    
-            model.addAttribute("comments", threadWithAvatar);
-            model.addAttribute("page", page);
-            
-    
-            return "forums/thread";
 
-        } catch (EntityNotFoundException e) {
+        model.addAttribute("thread", thread);
 
-            model.addAttribute("error", e.getMessage());
+        model.addAttribute("comments", threadWithAvatar);
+        model.addAttribute("page", page);
+        
 
-            return "error";
-        }
+        return "forums/thread";
     }
+
+    @PostMapping("/thread/{threadId}")
+    public String postComment(
+        @PathVariable Long threadId, 
+        @AuthenticationPrincipal Account userDetails, 
+        @RequestParam("body") String body
+    ) {
+        
+        commentService.newComment(threadId, userDetails.getId(), body);
+
+        return "redirect:/forums/thread/" + threadId;
+    }
+
+    @PostMapping("/thread/{threadId}/{commentId}/like")
+    public String postLike(
+        @PathVariable Long threadId, 
+        @PathVariable Long commentId, 
+        @AuthenticationPrincipal Account userDetails
+    ) {
+        
+        Like like = likeService.newLike(commentId, userDetails.getId());
+
+        return "redirect:/forums/thread/" + like.getComment().getThread().getId(); // This bit of code is ass, you dont need to reload the page
+    }
+
+    
 }

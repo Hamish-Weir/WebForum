@@ -56,10 +56,13 @@ public class Security {
             
             // Authorization Rules
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login", "/error").permitAll()
-                .requestMatchers(HttpMethod.GET, "/css/**","/images/**", "/uploads/**").permitAll()
+                .requestMatchers("/login", "/error", "/register").permitAll()
+                .requestMatchers("/css/**","/images/**", "/uploads/**").permitAll()
                 .requestMatchers(HttpMethod.GET,"/forums/**").permitAll()
-                .requestMatchers(HttpMethod.POST,"/forums/**").hasRole("USER")
+
+                .requestMatchers(HttpMethod.POST,"/forums/**").hasRole("USER") // Only Users may make Threads, Comments, Likes
+                
+                .requestMatchers(HttpMethod.POST,"/forums").hasRole("ADMIN") // Only Admins may make Forums
                 .requestMatchers(HttpMethod.DELETE,"/forums/**").hasRole("ADMIN")
                 
                 // Any other requests require authentication
@@ -86,7 +89,6 @@ public class Security {
                 .invalidateHttpSession(true)
                 .clearAuthentication(true)
                 .deleteCookies("JSESSIONID")
-                .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler()) // Return 200 OK
             )
             
             // // HTTP Basic Auth 

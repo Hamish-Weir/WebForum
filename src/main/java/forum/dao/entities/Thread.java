@@ -16,8 +16,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.PrePersist;
 import java.time.LocalDateTime;
 
-import org.springframework.context.annotation.Description;
-
 @Entity
 @Table(name = "threads")
 @Getter
@@ -61,6 +59,7 @@ public class Thread {
     // @OneToMany(mappedBy = "comments", cascade = CascadeType.ALL)
     // private List<Comment> comments;
 
+    
     
     @PrePersist 
     protected void onCreate() { 

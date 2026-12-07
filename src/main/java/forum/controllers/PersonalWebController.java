@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import forum.dao.entities.Account;
 import forum.dao.services.AccountService;
+import forum.dao.services.CommentService;
+import forum.dao.services.LikeService;
+import forum.dao.services.ThreadService;
 import lombok.RequiredArgsConstructor;
 
 @Controller 
@@ -19,6 +22,9 @@ import lombok.RequiredArgsConstructor;
 public class PersonalWebController {
     
     AccountService accountService;
+    ThreadService threadService;
+    CommentService commentService;
+    LikeService likeService;
 
     public String getProfile(@RequestParam Long id, Model model) {
         Account account = accountService.findById(id);
@@ -28,9 +34,5 @@ public class PersonalWebController {
         return "profile";
     }
 
-    @PostMapping("/thread/{threadId}")
-    public ResponseEntity<HttpStatus> postComment(@PathVariable Long threadId, @AuthenticationPrincipal Account userDetails, @RequestBody String entity) {
-        
-        return ResponseEntity.ok(HttpStatus.OK);
-    }
 }
+
