@@ -42,7 +42,6 @@ public class Security {
             // CSRF Protection
             .csrf(csrf -> csrf
                 .ignoringRequestMatchers("/api/**") // Ignore for REST APIs if needed
-                .ignoringRequestMatchers("/h2-console") // Ignore H2 console in dev
             )
             
             // HTTPS Redirection (Only in Prod?)
