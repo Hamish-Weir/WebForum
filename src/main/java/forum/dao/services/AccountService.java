@@ -1,12 +1,6 @@
 package forum.dao.services;
 
-import java.util.List;
-
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -15,8 +9,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import forum.dao.entities.Account;
 import forum.dao.repositories.AccountRepository;
+import forum.exceptions.DuplicateEmailException;
 import forum.exceptions.DuplicateResourceException;
-import forum.exceptions.ValidationException;
+import forum.exceptions.DuplicateUsernameException;
+import forum.exceptions.InvalidEmailException;
+import forum.exceptions.InvalidPasswordException;
+import forum.exceptions.InvalidUsernameException;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -50,23 +48,23 @@ public class AccountService implements UserDetailsService{
         return acc;
     }
 
-    public Account newUser(String username, String email, String pwd) {
+    public Account newUser(String username, String email, String pwd) throws InvalidUsernameException, InvalidEmailException, InvalidPasswordException, DuplicateUsernameException, DuplicateEmailException {
         
         if (username == null || username.isBlank()) {
-            throw new ValidationException("Username must not be blank");
+            throw new InvalidUsernameException("Invalid Username: " + username);
         }
         if (email == null || !email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
-            throw new ValidationException("Invalid email address");
+            throw new InvalidEmailException("Invalid Email Address: " + email);
         }
         if (pwd == null || pwd.isBlank()) {
-            throw new ValidationException("Password must not be blank");
+            throw new InvalidPasswordException("Invalid Password: " + pwd);
         }
 
         if (accountRepository.existsByUsernameIgnoreCase(username)) {
-            throw new DuplicateResourceException("Username already taken: " + username);
+            throw new DuplicateUsernameException("Duplicate Username: " + username);
         }
         if (accountRepository.existsByEmailIgnoreCase(email)) {
-            throw new DuplicateResourceException("Email already registered: " + email);
+            throw new DuplicateEmailException("Duplicate Email: " + email);
         }
 
         String hashedPassword = passwordEncoder.encode(pwd);
