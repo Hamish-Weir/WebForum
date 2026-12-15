@@ -2,6 +2,7 @@ package forum.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,6 +27,7 @@ public class PersonalWebController {
     CommentService commentService;
     LikeService likeService;
 
+    @PreAuthorize("hasRole('USER') and #id == authentication.principal.id")
     public String getProfile(@RequestParam Long id, Model model) {
         Account account = accountService.findById(id);
 

@@ -28,6 +28,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 
@@ -35,7 +36,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 @RequestMapping(value = "/forums", produces = MediaType.TEXT_HTML_VALUE)
 @RequiredArgsConstructor 
-public class PublicForumWebController {
+public class ForumController {
     
     private final CommentService commentService;
     private final ForumService forumService;
@@ -81,6 +82,7 @@ public class PublicForumWebController {
     }
 
     @PostMapping() // ADMIN ONLY!!!
+    @PreAuthorize("hasRole('ADMIN') and #id == authentication.principal.id")
     public String postForum(
         @RequestParam("title") String title,
         @RequestParam("body") String body
@@ -130,6 +132,7 @@ public class PublicForumWebController {
     }
 
     @PostMapping("/forum/{forumId}")
+    @PreAuthorize("hasRole('USER') and #id == authentication.principal.id")
     public String postThread(
         @PathVariable Long forumId, 
         @AuthenticationPrincipal Account userDetails, 
@@ -171,6 +174,7 @@ public class PublicForumWebController {
     }
 
     @PostMapping("/thread/{threadId}")
+    @PreAuthorize("hasRole('USER') and #id == authentication.principal.id")
     public String postComment(
         @PathVariable Long threadId, 
         @AuthenticationPrincipal Account userDetails, 
