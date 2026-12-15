@@ -1,4 +1,4 @@
-package forum.controllers;
+package forum.config;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
