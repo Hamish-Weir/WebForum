@@ -57,7 +57,7 @@ public class ForumController {
             List<ForumWithAvatar> forumWithAvatar = page.getContent().stream()
                 .map(forum -> {
                     String avatarUrl = forum.getLastPoster() != null 
-                        ? imageService.getImage(forum.getLastPoster().getPfpPath())
+                        ? imageService.getImageUrl(forum.getLastPoster().getPfpPath())
                         : null;
                     return new ForumWithAvatar(forum, avatarUrl);
                 })
@@ -104,11 +104,11 @@ public class ForumController {
             List<ThreadWithAvatar> threadWithAvatar = page.getContent().stream()
                 .map(thread -> {
                     String creatorAvatarUrl = thread.getUser() != null
-                        ? imageService.getImage(thread.getUser().getPfpPath())
+                        ? imageService.getImageUrl(thread.getUser().getPfpPath())
                         : null;
 
                     String lastPosterAvatarUrl = thread.getLastPoster() != null
-                        ? imageService.getImage(thread.getLastPoster().getPfpPath())
+                        ? imageService.getImageUrl(thread.getLastPoster().getPfpPath())
                         : null;
 
                     return new ThreadWithAvatar(thread, creatorAvatarUrl, lastPosterAvatarUrl);})
@@ -154,7 +154,7 @@ public class ForumController {
         List<CommentWithAvatarAndLikes> threadWithAvatar = page.getContent().stream()
             .map(comment -> {
                 String avatarUrl = comment.getUser() != null
-                    ? imageService.getImage(comment.getUser().getPfpPath())
+                    ? imageService.getImageUrl(comment.getUser().getPfpPath())
                     : null;
 
                 List<Account> likers = likeService.getLikersByCommentId(comment.getId());

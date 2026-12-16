@@ -34,7 +34,7 @@ public class GlobalModelAdvice {
     // }
 
     @ModelAttribute("currentAvatar")
-    public String currentAvatar(Authentication authentication) {
+    public String currentAvatar(Authentication authentication) throws Exception {
         if (authentication == null || !authentication.isAuthenticated()) {
             return null;
         }
@@ -47,6 +47,6 @@ public class GlobalModelAdvice {
             pfpPath = "defaultPfp.png";
         }
         
-        return imageService.getImage(pfpPath);
+        return imageService.getImageUrl(pfpPath);
     }
 }
